@@ -5,14 +5,15 @@ If you want to write integration tests with Sorcery, Capybara, and Fabricator yo
 Somewhere in your spec directory add the following module. `spec/support` is a good choice. The `user_sessions_url` is the generated path to your UserSessionsController.
 
 ```ruby
-module Sorcery
-  module TestHelpers
-    module Rails
-      module Integration
-        def login_user_post(user, password)
-          page.driver.post(user_sessions_url, { username: user, password: password}) 
-        end
-      end
+module TestHelpers
+  module Features
+    def login_user(user, password)
+      visit user_sessions_url
+
+      fill_in 'email',    with: user.email
+      fill_in 'password', with: password
+
+      click_button 'Login'
     end
   end
 end
@@ -24,8 +25,7 @@ In `spec/spec_helper.rb`, include the test helper module.
 
 ```ruby
 RSpec.configure do |config|
-  config.include Sorcery::TestHelpers::Rails::Controller, type: :controller
-  config.include Sorcery::TestHelpers::Rails::Integration, type: :feature
+  config.include TestHelpers::Features, type: :feature
 end
 ```
 ### Create a user fabrication
@@ -55,7 +55,7 @@ describe "Integration Test" do
   let!(:user) { Fabricate(:user) }
 
   before(:each) do
-    login_user_post("admin", "admin")
+    login_user("admin", "admin")
   end
 
   context "when I visit a page" do
