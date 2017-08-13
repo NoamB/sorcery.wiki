@@ -2,11 +2,15 @@ In this tutorial we will build upon the app created at [[Simple Password Authent
 
 ** Note: `reset_password!(:password => "secret")` changed into `change_password!(new_password)` in v0.5.0 **
 
-First Add some db fields:
+First, we must add a Mailer that will be used to send the email:
+
+    rails g mailer UserMailer reset_password_email
+
+Next, enable the Sorcery module and generate a migration:
 
     rails g sorcery:install reset_password --only-submodules
 
-Which will create:
+This will create the following migration:
 
 ```ruby
 class SorceryResetPassword < ActiveRecord::Migration
@@ -18,16 +22,19 @@ class SorceryResetPassword < ActiveRecord::Migration
 end
 ```
 
-And then:
+Edit `config/initializer/sorcery.rb`, setting `reset_password_mailer`:
+
+```rb
+# config/initializers/sorcery.rb
+    user.reset_password_mailer = UserMailer
+```
+
+You can migrate the database to add the new columns:
 
     rake db:migrate
 
 
-Add a mailer with one action:
-
-    rails g mailer UserMailer reset_password_email
-
-We need to edit the mailer and add a 'user' parameter to the action because sorcery will send it the new user as a parameter:
+Edit the new mailer, adding a `user` parameter to the action, because Sorcery will send it the new user as a parameter:
 
 ```ruby
 # app/mailers/user_mailer.rb
