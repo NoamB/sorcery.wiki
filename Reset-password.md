@@ -123,7 +123,8 @@ Hello, <%= @user.email %>
  
 You have requested to reset your password.
 
-To choose a new password, just follow this link: <%= @url %>.
+To choose a new password, just follow this link:
+<%= @url %>
  
 Have a great day!
 ```
@@ -134,7 +135,7 @@ def reset_password_email(user)
   @user = User.find user.id
   @url  = edit_password_reset_url(@user.reset_password_token)
   mail(:to => user.email,
-       :subject => "Your password has been reset")
+       :subject => "Reset your password")
 end
 ```
 
