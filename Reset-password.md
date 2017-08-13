@@ -26,13 +26,18 @@ Edit `config/initializer/sorcery.rb`, setting `reset_password_mailer`:
 
 ```rb
 # config/initializers/sorcery.rb
+Rails.application.config.sorcery.configure do |config|
+  config.user_config do |user|
+    # ...
     user.reset_password_mailer = UserMailer
+    # ...
+  end
+end
 ```
 
 You can migrate the database to add the new columns:
 
     rake db:migrate
-
 
 Edit the new mailer, adding a `user` parameter to the action, because Sorcery will send it the new user as a parameter:
 
@@ -40,19 +45,6 @@ Edit the new mailer, adding a `user` parameter to the action, because Sorcery wi
 # app/mailers/user_mailer.rb
 def reset_password_email(user)
 ...
-```
-
-Then add the reset_password submodule, and define what mailer to use:
-
-```ruby
-# config/initializers/sorcery.rb
-Rails.application.config.sorcery.submodules = [:reset_password, blabla, blablu, ...]
-
-Rails.application.config.sorcery.configure do |config|
-  config.user_config do |user|
-    user.reset_password_mailer = UserMailer
-  end
-end
 ```
 
 We need a controller to handle all the password action:
