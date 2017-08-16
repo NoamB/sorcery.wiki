@@ -86,7 +86,7 @@ end
 Now just add the activation form (I use simple_form, but the standard form builder works fine).
 
 ```haml
-# app/view/users/activate.html.haml
+# app/views/users/activate.html.haml
 %h1 Activate
 
 = simple_form_for @user, url: confirm_user_url(@user) do |f|
