@@ -1,3 +1,7 @@
+# Sorcery has moved! This Tutorial is osbsolete.
+
+You can find sorcery at it's new home: Sorcery/sorcery
+
 In this tutorial we will build upon the app created at [[Simple Password Authentication]] so make sure you understand it.
 
 Let's add the db stuff first:
